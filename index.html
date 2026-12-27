@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پیام آذربایجان | فروشگاه روغن خودرو</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+    <div class="container nav">
+        <a href="#" class="logo">
+            <span class="logo-icon">PA</span>
+            <span>پیام <b>آذربایجان</b><small>فروشگاه تخصصی روغن خودرو</small></span>
+        </a>
+
+        <nav>
+            <a href="#home">صفحه اصلی</a>
+            <a href="#products">محصولات</a>
+            <a href="#about">درباره ما</a>
+            <a href="#contact">تماس با ما</a>
+        </nav>
+
+        <button class="cart-button" onclick="showCart()">
+            🛒 سبد خرید <span id="cart-count">۰</span>
+        </button>
+    </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+    <div class="container hero-content">
+        <div class="hero-text">
+            <span class="tag">PAYAM AZERBAIJAN</span>
+            <h1>انتخاب مطمئن<br>برای سلامت <span>موتور خودرو</span></h1>
+            <p>انواع روغن موتور و محصولات مراقبتی خودرو با انتخابی مناسب برای خودروی شما.</p>
+            <a href="#products" class="main-button">مشاهده محصولات ←</a>
+        </div>
+
+        <div class="hero-art">
+            <div class="red-circle"></div>
+            <div class="oil-bottle">
+                <div class="bottle-cap"></div>
+                <div class="bottle-neck"></div>
+                <div class="bottle-body">
+                    <div class="bottle-label">
+                        <small>ENGINE</small>
+                        <strong>OIL</strong>
+                        <span>5W-30</span>
+                    </div>
+                </div>
+            </div>
+            <span class="art-caption">POWER YOUR ENGINE</span>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <div class="container feature-grid">
+        <div>🚗 <span>محصولات متنوع خودرو</span></div>
+        <div>🛢️ <span>انواع روغن موتور</span></div>
+        <div>⭐ <span>انتخاب مناسب خودرو</span></div>
+        <div>📍 <span>فروشگاه حضوری در کرج</span></div>
+    </div>
+</section>
+
+<section class="products-section container" id="products">
+    <div class="section-heading">
+        <div>
+            <span class="tag">OUR PRODUCTS</span>
+            <h2>محصولات فروشگاه</h2>
+            <p>محصول مورد نظرت رو انتخاب کن.</p>
+        </div>
+        <input type="search" id="search" placeholder="جست‌وجوی محصول..." oninput="renderProducts()">
+    </div>
+
+    <div class="categories">
+        <button class="category active" onclick="filterProducts('همه', this)">همه محصولات</button>
+        <button class="category" onclick="filterProducts('روغن موتور', this)">روغن موتور</button>
+        <button class="category" onclick="filterProducts('روغن گیربکس', this)">روغن گیربکس</button>
+        <button class="category" onclick="filterProducts('روغن صنعتی', this)">روغن صنعتی</button>
+        <button class="category" onclick="filterProducts('مکمل خودرو', this)">مکمل خودرو</button>
+    </div>
+
+    <p class="demo-note">قیمت‌ها و محصولات این صفحه صرفاً نمونه هستند.</p>
+
+    <div class="product-grid" id="product-grid"></div>
+</section>
+
+<section class="about" id="about">
+    <div class="container about-content">
+        <div>
+            <span class="tag">ABOUT US</span>
+            <h2>درباره پیام آذربایجان</h2>
+            <p>
+                فروشگاه پیام آذربایجان، عرضه‌کننده انواع روغن خودرو و محصولات مرتبط با نگهداری خودرو است.
+                هدف ما فراهم کردن تجربه‌ای ساده و مطمئن برای انتخاب محصولات مورد نیاز شماست.
+            </p>
+            <a href="#contact" class="main-button">ارتباط با فروشگاه</a>
+        </div>
+        <div class="about-box">
+            <span>PA</span>
+            <h3>پیام آذربایجان</h3>
+            <p>همراه مطمئن خودروی شما</p>
+        </div>
+    </div>
+</section>
+
+<section class="contact container" id="contact">
+    <span class="tag">CONTACT US</span>
+    <h2>با ما در ارتباط باشید</h2>
+    <div class="contact-card">
+        <div>📍 <b>آدرس فروشگاه</b><p>استان البرز، کرج، روبه‌روی فرودگاه پیام، داخل پمپ بنزین پیام آذربایجان</p></div>
+        <div>📞 <b>شماره تماس</b><p>به‌زودی اضافه می‌شود</p></div>
+        <div>🛢️ <b>زمینه فعالیت</b><p>فروش انواع روغن خودرو</p></div>
+    </div>
+</section>
+</main>
+
+<footer>
+    <div class="container footer-content">
+        <span>پیام آذربایجان | PAYAM AZERBAIJAN</span>
+        <span>© تمامی حقوق محفوظ است.</span>
+    </div>
+</footer>
+
+<div class="cart-modal" id="cart-modal">
+    <div class="cart-panel">
+        <button class="close-button" onclick="closeCart()">✕</button>
+        <h2>سبد خرید شما</h2>
+        <div id="cart-items"></div>
+        <div class="cart-total" id="cart-total">مجموع: ۰ تومان</div>
+        <p class="demo-note">این نسخه نمایشی است و ثبت سفارش واقعی هنوز فعال نیست.</p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
